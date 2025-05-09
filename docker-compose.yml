@@ -1,0 +1,84 @@
+version: '3.8'
+
+services:
+  postgres-driver:
+    image: postgres:15
+    container_name: postgres-driver
+    environment:
+      POSTGRES_DB: driverdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 0000
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_driver_data:/var/lib/postgresql/data
+
+  postgres-team:
+    image: postgres:15
+    container_name: postgres-team
+    environment:
+      POSTGRES_DB: teamdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 0000
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg_team_data:/var/lib/postgresql/data
+
+  postgres-race:
+    image: postgres:15
+    container_name: postgres-race
+    environment:
+      POSTGRES_DB: racedb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 0000
+    ports:
+      - "5435:5432"
+    volumes:
+      - pg_race_data:/var/lib/postgresql/data
+
+  driver-service:
+    image: driver-service:latest
+    build:
+      context: ./driver-service
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres-driver
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-driver:5432/driverdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 0000
+
+  team-service:
+    image: team-service:latest
+    build:
+      context: ./team-service
+    ports:
+      - "8082:8080"
+    depends_on:
+      - postgres-team
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-team:5432/teamdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 0000
+      DRIVER_SERVICE_URL: http://driver-service:8080
+
+  race-service:
+    image: race-service:latest
+    build:
+      context: ./race-service
+    ports:
+      - "8083:8080"
+    depends_on:
+      - postgres-race
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-race:5432/racedb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 0000
+      DRIVER_SERVICE_URL: http://driver-service:8080
+
+volumes:
+  pg_driver_data:
+  pg_team_data:
+  pg_race_data:

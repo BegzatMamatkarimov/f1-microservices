@@ -1,0 +1,6 @@
+rootProject.name = 'f1-microservices'
+
+//include 'eureka-server'
+
+includeBuild('eureka-server')
+
