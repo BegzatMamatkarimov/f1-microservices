@@ -6,8 +6,8 @@ services:
     container_name: postgres-driver
     environment:
       POSTGRES_DB: driverdb
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 0000
+      POSTGRES_USER: XXXXXXXX
+      POSTGRES_PASSWORD: XXXX
     ports:
       - "5433:5432"
     volumes:
@@ -30,8 +30,8 @@ services:
     container_name: postgres-race
     environment:
       POSTGRES_DB: racedb
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 0000
+      POSTGRES_USER: XXXXXX
+      POSTGRES_PASSWORD: XXXXXXX
     ports:
       - "5435:5432"
     volumes:
@@ -47,8 +47,8 @@ services:
       - postgres-driver
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-driver:5432/driverdb
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 0000
+      SPRING_DATASOURCE_USERNAME: XXXXXX
+      SPRING_DATASOURCE_PASSWORD: XXXXXXX
 
   team-service:
     image: team-service:latest
@@ -60,8 +60,8 @@ services:
       - postgres-team
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-team:5432/teamdb
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 0000
+      SPRING_DATASOURCE_USERNAME: XXXXXX
+      SPRING_DATASOURCE_PASSWORD: XXXXXX
       DRIVER_SERVICE_URL: http://driver-service:8080
 
   race-service:
@@ -74,8 +74,8 @@ services:
       - postgres-race
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-race:5432/racedb
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 0000
+      SPRING_DATASOURCE_USERNAME: XXXXXXXX
+      SPRING_DATASOURCE_PASSWORD: XXXXXXXX
       DRIVER_SERVICE_URL: http://driver-service:8080
 
 volumes:
